@@ -1,0 +1,9 @@
+{
+  "name": "Jam Klik PWA Target Lingkaran",
+  "short_name": "JamKlik",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#06b6d4",
+  "icons": []
+}

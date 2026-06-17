@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <link rel="manifest" href="manifest.json">
+  <title>Jam Klik PWA Target Lingkaran</title>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#020617;color:#e2e8f0;margin:0;min-height:100vh;padding:22px;overflow:hidden}
+    .card{max-width:430px;margin:auto;background:#0f172a;padding:20px;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+    h1{font-size:28px;margin:18px 0 12px}
+    p{line-height:1.35}.muted{color:#cbd5e1;font-size:14px}.clock{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:31px;letter-spacing:1px;margin:14px 0}
+    input,button{width:100%;padding:12px;margin:7px 0;border-radius:10px;border:0;font-size:16px}
+    button{cursor:pointer}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.status{margin-top:12px;padding:10px;border-radius:10px;background:#1e293b}.ok{background:#22c55e;color:#052e16}.warn{background:#f59e0b;color:#451a03}
+    #target{
+      position:fixed;left:180px;top:520px;width:72px;height:72px;border-radius:50%;
+      border:4px solid #22c55e;background:rgba(34,197,94,.16);z-index:9999;
+      touch-action:none;display:grid;place-items:center;box-shadow:0 0 0 5px rgba(34,197,94,.13),0 10px 30px rgba(0,0,0,.35);
+    }
+    #target::before,#target::after{content:"";position:absolute;background:#22c55e;border-radius:4px}
+    #target::before{width:42px;height:4px;left:13px;top:32px}
+    #target::after{height:42px;width:4px;left:32px;top:13px}
+    .arrow{position:absolute;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:18px solid #f8fafc;transform:translateY(-2px);filter:drop-shadow(0 1px 2px #000)}
+    .center-dot{position:absolute;width:12px;height:12px;background:#f8fafc;border-radius:50%;box-shadow:0 0 0 3px #16a34a}
+    #pulse{position:fixed;width:74px;height:74px;border-radius:50%;border:5px solid #38bdf8;z-index:9998;pointer-events:none;opacity:0;transform:scale(.8)}
+    @keyframes pop{0%{opacity:1;transform:scale(.8)}100%{opacity:0;transform:scale(2.2)}}
+    .demo-area{height:170px;margin-top:12px;border:1px dashed #475569;border-radius:16px;display:grid;place-items:center;color:#cbd5e1}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Jam Klik PWA Demo</h1>
+    <p class="muted">Geser lingkaran hijau sebagai target klik. Saat waktu tercapai, PWA akan klik elemen yang berada tepat di titik tengah lingkaran.</p>
+    <div id="clock" class="clock">--:--:--.---</div>
+    <input id="timeInput" value="16:00:00.000" inputmode="numeric" aria-label="Target waktu HH:mm:ss.SSS">
+    <div class="row">
+      <input id="xInput" inputmode="numeric" aria-label="Koordinat X">
+      <input id="yInput" inputmode="numeric" aria-label="Koordinat Y">
+    </div>
+    <button id="startBtn">Aktifkan</button>
+    <button id="stopBtn">Stop</button>
+    <button id="demoBtn">Tombol Target Demo</button>
+    <div class="demo-area" id="demoArea">Area target contoh</div>
+    <div id="status" class="status">Belum aktif</div>
+  </div>
+
+  <div id="target" title="Geser target klik"><div class="arrow"></div><div class="center-dot"></div></div>
+  <div id="pulse"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
